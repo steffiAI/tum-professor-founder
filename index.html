@@ -150,7 +150,7 @@ const DATA = [
     img:{ file:"img/battery-cell.jpg", alt:"A researcher in a lab coat and gloves holds up a flat battery cell.", caption:"Example photo: a research battery cell.", credit:"Andrea Starr, courtesy of Pacific Northwest National Laboratory", url:"https://www.bnl.gov/newsroom/news.php?a=118736", terms:"used with credit" },
     source:"https://www.tum.de/en/news-and-events/all-news/press-releases/details/new-technology-for-solid-state-batteries", sourceName:"TUM" },
   { name:"Ulrike Protzer", woman:true, field:"Biotech & Medicine", chair:"Director, Institute of Virology (TUM and Helmholtz Munich)",
-    companies:[{ name:"SCG Cell Therapy", year:"", role:"Scientific founder", what:"T-cell therapies, antibodies and therapeutic vaccines against hepatitis B, Helicobacter pylori and HPV infections and the cancers they cause." }],
+    companies:[{ name:"SCG Cell Therapy", url:"https://www.scgcell.com", year:"", role:"Scientific founder", what:"T-cell therapies, antibodies and therapeutic vaccines against hepatitis B, Helicobacter pylori and HPV infections and the cancers they cause." }],
     img:{ file:"img/cell-microscope.jpg", alt:"A researcher in a lab coat looks through a microscope at a flask of living cells.", caption:"Example photo: a researcher checks living cells under a microscope.", credit:"U.S. Food and Drug Administration", url:"https://www.flickr.com/photo.gne?id=9806964753", terms:"U.S. government work" },
     source:"https://www.izb-online.de/en/?p=18657", sourceName:"IZB" },
   { name:"Gabriele Multhoff", woman:true, field:"Biotech & Medicine", chair:"Professor of Experimental Radiation Oncology and Radiobiology",
@@ -182,7 +182,7 @@ const DATA = [
     note:"audEERING has since joined the robotics company Agile Robots.",
     img:{ file:"img/voice.jpg", alt:"A woman speaks into a studio microphone; a laptop beside her shows a sound wave.", caption:"A voice is recorded and shown as a sound wave.", ai:true },
     source:"https://www.professoren.tum.de/en/schuller-bjoern", sourceName:"TUM" },
-  { name:"Robert Wille", field:"Quantum", chair:"Chair for Design Automation",
+  { name:"Robert Wille", linkedin:"https://www.linkedin.com/in/robertwille/", field:"Quantum", chair:"Chair for Design Automation",
     companies:[{ name:"Munich Quantum Software Company", year:"", role:"Co-founder", what:"Turns the group's quantum computing software tools into production-ready products." }],
     img:{ file:"img/quantum-computer.jpg", alt:"The gold-coloured, chandelier-like inside of a quantum computer on display, seen from below.", caption:"Example photo: the inside of a quantum computer.", credit:"epredator on Flickr", url:"https://www.flickr.com/photo.gne?id=40239193864", terms:"CC BY 2.0" },
     source:"https://www.cda.cit.tum.de/research/quantum/2025_mqsf_summary/", sourceName:"TUM" },
@@ -238,7 +238,7 @@ const DATA = [
     img:{ file:"img/chip-sensor.jpg", alt:"A researcher holds a computer chip with tweezers over a small glowing diamond plate under a microscope; a screen shows the chip's wiring with one bright spot.", caption:"A chip is checked with a diamond sensor; the screen shows a fault as a bright spot.", ai:true },
     source:"https://www.ch.nat.tum.de/qsens/ueber-uns/dominik-bucher", sourceName:"TUM" },
   { name:"Christian Pfleiderer", field:"Quantum", chair:"Chair of Experimental Physics on the Topology of Correlated Systems",
-    companies:[{ name:"kiutra", year:"2018", role:"Co-founder", what:"Magnetic cooling systems that reach temperatures close to absolute zero, as quantum computers need them, without scarce liquefied gases." }],
+    companies:[{ name:"kiutra", url:"https://kiutra.com", year:"2018", role:"Co-founder", what:"Magnetic cooling systems that reach temperatures close to absolute zero, as quantum computers need them, without scarce liquefied gases." }],
     img:{ file:"img/cryostat.jpg", alt:"Two researchers reach up to open a tall metal cryostat that hangs in a frame.", caption:"Example photo: two researchers open a cryostat, a device that cools experiments to near absolute zero.", credit:"Oak Ridge National Laboratory", url:"https://www.flickr.com/photo.gne?id=54491926509", terms:"CC BY 2.0" },
     source:"https://www.munich-startup.de/news/kiutra-erhalt-7-stelliges-investment", sourceName:"Munich Startup" },
   { name:"Matthias Althoff", field:"Engineering", chair:"Professor of Cyber-Physical Systems",
@@ -250,7 +250,7 @@ const DATA = [
     img:{ file:"img/stem-cells.jpg", alt:"A researcher in a lab coat and gloves pipettes stem cell samples inside a safety cabinet.", caption:"Example photo: a researcher works with stem cell samples.", credit:"U.S. Food and Drug Administration", url:"https://www.flickr.com/photo.gne?id=13978787731", terms:"U.S. government work" },
     source:"https://bakarlabs.berkeley.edu/minutia-is-using-nanosensors-and-machine-learning-to-bring-cell-based-cures-for-type-1-diabetes-to-market", sourceName:"Bakar Labs" },
   { name:"Erwin Biebl", field:"Engineering", chair:"Professor of Ultrahigh-frequency Technology (emeritus since 2025)",
-    companies:[{ name:"perisens", year:"2009", role:"Co-founder", what:"Measuring and test equipment for the radar sensors in cars and for the covers that sit in front of them." }],
+    companies:[{ name:"perisens", url:"https://www.perisens.de", year:"2009", role:"Co-founder", what:"Measuring and test equipment for the radar sensors in cars and for the covers that sit in front of them." }],
     note:"perisens was acquired by BYK-Gardner, part of the ALTANA group, in 2026.",
     img:{ file:"img/radar-test.jpg", alt:"An engineer positions a car bumper on a stand in front of a box-shaped radar measuring instrument, in a room lined with foam pyramids.", caption:"A car bumper is measured to see how it affects the radar sensor behind it.", ai:true },
     source:"https://www.emeriti-of-excellence.tum.de/en/eoe/tum-emeriti-of-excellence-eoe-portraits/portraits-a-z/erwin-biebl-eng/", sourceName:"TUM" }
@@ -263,7 +263,7 @@ let active = "All", query = "";
 function card(d) {
   const cos = d.companies.map(c => `
     <div class="co">
-      <div class="co-name">${esc(c.name)}</div>
+      <div class="co-name">${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}</div>
       <div class="co-meta">${esc(c.role)}${c.year ? " · founded " + esc(c.year) : ""}</div>
       <p class="co-what">${esc(c.what)}</p>
     </div>`).join("");
@@ -274,7 +274,7 @@ function card(d) {
     <div><h3 class="name">${esc(d.name)}</h3><p class="chair">${esc(d.chair)}</p></div>
     ${cos}
     ${d.note ? `<p class="note">${esc(d.note)}</p>` : ""}
-    <div class="src"><a href="${esc(d.source)}" target="_blank" rel="noopener">Source: ${esc(d.sourceName)}</a></div>
+    <div class="src"><a href="${esc(d.source)}" target="_blank" rel="noopener">Source: ${esc(d.sourceName)}</a>${d.linkedin ? ` · <a href="${esc(d.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : ""}</div>
   </article>`;
 }
 
