@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TUM professors who founded start-ups">
+<meta property="og:description" content="24 professors, 32 start-ups, and what each company does, in plain language. An independent overview.">
+<meta property="og:url" content="https://steffiai.github.io/tum-professor-founder/">
+<meta property="og:image" content="https://steffiai.github.io/tum-professor-founder/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TUM professors who founded start-ups</title>
 <meta name="description" content="A sourced list of professors at the Technical University of Munich who founded or co-founded a company, with women highlighted.">
@@ -57,6 +63,9 @@
   .chair { margin:2px 0 0; font-size:14px; color:var(--slate); }
   .co { padding-top:10px; border-top:1px solid var(--line); }
   .co-name { font-size:17px; font-weight:700; }
+  .uni { display:inline-block; margin-left:6px; padding:2px 9px; border-radius:999px; background:var(--orange); color:#fff; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; vertical-align:middle; }
+  #top { position:fixed; right:16px; bottom:16px; width:46px; height:46px; border:0; border-radius:50%; background:var(--navy); color:#fff; font-size:22px; line-height:1; cursor:pointer; box-shadow:0 4px 14px rgba(27,42,74,.3); opacity:0; pointer-events:none; transition:opacity .2s; z-index:20; }
+  #top.show { opacity:1; pointer-events:auto; }
   .co-meta { font-size:13px; font-weight:600; color:var(--slate); }
   .co-what { margin:4px 0 0; font-size:15px; }
   .note { margin:0; font-size:13px; color:var(--slate); }
@@ -153,7 +162,7 @@ const DATA = [
     companies:[{ name:"SCG Cell Therapy", url:"https://www.scgcell.com", year:"", role:"Scientific founder", what:"T-cell therapies, antibodies and therapeutic vaccines against hepatitis B, Helicobacter pylori and HPV infections and the cancers they cause." }],
     img:{ file:"img/cell-microscope.jpg", alt:"A researcher in a lab coat looks through a microscope at a flask of living cells.", caption:"Example photo: a researcher checks living cells under a microscope.", credit:"U.S. Food and Drug Administration", url:"https://www.flickr.com/photo.gne?id=9806964753", terms:"U.S. government work" },
     source:"https://www.izb-online.de/en/?p=18657", sourceName:"IZB" },
-  { name:"Gabriele Multhoff", woman:true, field:"Biotech & Medicine", chair:"Professor of Experimental Radiation Oncology and Radiobiology",
+  { name:"Gabriele Multhoff", woman:true, field:"Biotech & Medicine", chair:"Professor of Experimental Radiation Oncology and Radiobiology (emerita)",
     companies:[{ name:"multimmune", url:"https://www.multimmune.com", year:"1999", role:"Founder", what:"Immunotherapies for cancer and infectious disease, built on her research into heat shock proteins and natural killer cells." }],
     img:{ file:"img/cell-flasks.jpg", alt:"A researcher in a lab coat and gloves places flasks of living cells into an incubator.", caption:"Example photo: a researcher stores flasks of living cells.", credit:"U.S. Food and Drug Administration", url:"https://www.flickr.com/photo.gne?id=13978787521", terms:"U.S. government work" },
     source:"https://www.professoren.tum.de/en/multhoff-gabriele", sourceName:"TUM" },
@@ -164,13 +173,13 @@ const DATA = [
     source:"https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/entrepreneurship-ist-mehr-als-start-ups", sourceName:"TUM" },
 
   { name:"Matthias Nießner", field:"Software & AI", chair:"Professor of Visual Computing and AI",
-    companies:[{ name:"Synthesia", url:"https://www.synthesia.io", year:"2017", role:"Co-founder", what:"AI software that produces video content without a film crew. Valued at over one billion dollars." },
+    companies:[{ name:"Synthesia", unicorn:true, url:"https://www.synthesia.io", year:"2017", role:"Co-founder", what:"AI software that produces video content without a film crew. Valued at over one billion dollars." },
                { name:"SpAItial AI", url:"https://spaitial.ai", year:"", role:"Co-founder", what:"His second company." }],
     img:{ file:"img/avatar-studio.jpg", alt:"A presenter stands in a small video studio; a monitor in front shows a digital double of her.", caption:"A presenter and her digital double on screen.", ai:true },
     source:"https://www.tum.de/en/news-and-events/all-news/press-releases/details/tum-ausgruendung-wird-zum-unicorn", sourceName:"TUM" },
   { name:"Daniel Cremers", field:"Software & AI", chair:"Chair of Computer Vision and Artificial Intelligence",
-    companies:[{ name:"Artisense", year:"2018", role:"Founder", what:"Visual navigation for autonomous machines." },
-               { name:"SE3 Labs", year:"", role:"Co-founder", what:"Spatial AI that builds live 3D models from images and video, so drones and robots can navigate without GPS." }],
+    companies:[{ name:"Artisense", url:"https://www.artisense.ai", year:"2018", role:"Founder", what:"Visual navigation for autonomous machines." },
+               { name:"SE3 Labs", url:"https://se3.ai", year:"", role:"Co-founder", what:"Spatial AI that builds live 3D models from images and video, so drones and robots can navigate without GPS." }],
     img:{ file:"img/self-driving-car.jpg", alt:"A research car with cameras and laser sensors on its roof drives without anyone steering.", caption:"Example photo: a self-driving research car with its sensors on the roof.", credit:"Steve Jurvetson on Flickr", url:"https://www.flickr.com/photo.gne?id=4044601053", terms:"CC BY 2.0" },
     source:"https://www.tum.de/en/news-and-events/all-news/press-releases/details/how-autonomous-systems-learn-to-understand-their-environment", sourceName:"TUM" },
   { name:"Stephan Günnemann", field:"Software & AI", chair:"Professor of Data Analytics and Machine Learning",
@@ -183,7 +192,7 @@ const DATA = [
     img:{ file:"img/voice.jpg", alt:"A woman speaks into a studio microphone; a laptop beside her shows a sound wave.", caption:"A voice is recorded and shown as a sound wave.", ai:true },
     source:"https://www.professoren.tum.de/en/schuller-bjoern", sourceName:"TUM" },
   { name:"Robert Wille", linkedin:"https://www.linkedin.com/in/robertwille/", field:"Quantum", chair:"Chair for Design Automation",
-    companies:[{ name:"Munich Quantum Software Company", year:"", role:"Co-founder", what:"Turns the group's quantum computing software tools into production-ready products." }],
+    companies:[{ name:"Munich Quantum Software Company", url:"https://mq.sc", year:"", role:"Co-founder", what:"Turns the group's quantum computing software tools into production-ready products." }],
     img:{ file:"img/quantum-computer.jpg", alt:"The gold-coloured, chandelier-like inside of a quantum computer on display, seen from below.", caption:"Example photo: the inside of a quantum computer.", credit:"epredator on Flickr", url:"https://www.flickr.com/photo.gne?id=40239193864", terms:"CC BY 2.0" },
     source:"https://www.cda.cit.tum.de/research/quantum/2025_mqsf_summary/", sourceName:"TUM" },
   { name:"Bernhard Küster", field:"Biotech & Medicine", chair:"Chair of Proteomics and Bioanalytics",
@@ -201,7 +210,7 @@ const DATA = [
     source:"https://helmholtz-munich.de/en/ibmi/pi/vasilis-ntziachristos", sourceName:"Helmholtz Munich" },
   { name:"Arne Skerra", field:"Biotech & Medicine", chair:"Chair of Biological Chemistry",
     companies:[{ name:"Pieris Pharmaceuticals", year:"", role:"Founder", what:"Anticalin proteins, a designed alternative to therapeutic antibodies." },
-               { name:"XL-protein", year:"", role:"Co-founder", what:"PASylation, a technology that keeps biological drugs active in the body for longer." }],
+               { name:"XL-protein", url:"https://xl-protein.com", year:"", role:"Co-founder", what:"PASylation, a technology that keeps biological drugs active in the body for longer." }],
     img:{ file:"img/bioreactor.jpg", alt:"A scientist in a lab coat holds a small vial up to the light next to a glass bioreactor with tubes and a stirrer.", caption:"A scientist checks a sample next to a bioreactor, the vessel in which protein medicines are produced.", ai:true },
     source:"https://www.professoren.tum.de/en/skerra-arne", sourceName:"TUM" },
   { name:"Dirk Busch", field:"Biotech & Medicine", chair:"Director, Institute for Medical Microbiology, Immunology and Hygiene",
@@ -210,19 +219,19 @@ const DATA = [
     img:{ file:"img/cell-screen.jpg", alt:"A researcher at a microscope looks at glowing living cells on a screen.", caption:"Example photo: a researcher examines living cells at a microscope.", credit:"U.S. Food and Drug Administration", url:"https://www.flickr.com/photo.gne?id=13981986005", terms:"U.S. government work" },
     source:"https://www.professoren.tum.de/en/busch-dirk", sourceName:"TUM" },
   { name:"Markus Gerhard", field:"Biotech & Medicine", chair:"Professor of Medical Microbiology and Immunology",
-    companies:[{ name:"ImevaX", year:"2014", role:"Founder", what:"A vaccine against Helicobacter pylori, the stomach bacterium behind ulcers and gastric cancer." },
+    companies:[{ name:"ImevaX", url:"http://www.imevax.com", year:"2014", role:"Founder", what:"A vaccine against Helicobacter pylori, the stomach bacterium behind ulcers and gastric cancer." },
                { name:"Fusix Biotech", year:"", role:"Co-founder", what:"Virus-based cancer therapies. Led by founder PD Dr. Jennifer Altomonte." }],
     img:{ file:"img/vaccination.jpg", alt:"A volunteer receives an injection in the upper arm from a nurse while a researcher looks on.", caption:"Example photo: a volunteer receives an experimental vaccine in a clinical trial.", credit:"National Institutes of Health", url:"https://www.flickr.com/photo.gne?id=46628342315", terms:"public domain" },
     source:"https://www.tum.de/en/about-tum/news/press-releases/details/31847/", sourceName:"TUM" },
   { name:"Stephan Sieber", field:"Biotech & Medicine", chair:"Chair of Organic Chemistry II",
-    companies:[{ name:"smartbax", year:"2021", role:"Co-founder", what:"A new kind of antibiotic against multi-resistant bacteria such as MRSA." },
+    companies:[{ name:"smartbax", url:"https://www.smartbax.de", year:"2021", role:"Co-founder", what:"A new kind of antibiotic against multi-resistant bacteria such as MRSA." },
                { name:"AVIRU", year:"", role:"Founder", what:"An earlier company based on his research into drugs against resistant bacteria." }],
     img:{ file:"img/orbitrap-front.jpg", alt:"Front of an Orbitrap mass spectrometer with its ion source, where the sample enters the instrument, lit from inside.", caption:"Example photo: an Orbitrap mass spectrometer. Instruments like this show which proteins in bacteria a new active substance acts on.", credit:"Stefanie Strasser", terms:"own photo, lettering removed" },
     source:"https://idw-online.de/en/news823157", sourceName:"idw" },
   { name:"Hendrik Dietz", field:"Biotech & Medicine", chair:"Professor of Biomolecular Nanotechnology",
     companies:[{ name:"tilibit nanosystems", url:"https://www.tilibit.com", year:"2012", role:"Founder", what:"DNA origami: nanometre-sized structures built from DNA, made to order for research and industry." },
-               { name:"Capsitec", year:"", role:"Founder", what:"DNA-based \"virus traps\" as a programmable antiviral platform." },
-               { name:"Plectonic Biotech", year:"", role:"Co-founder", what:"DNA nanoswitches that direct immune cells to tumours." }],
+               { name:"Capsitec (now CPTx)", url:"https://capsitec.com", year:"2021", role:"Founder", what:"Genetic medicines built on single-stranded DNA, starting with a cancer cell therapy made inside the body. Grew out of DNA-based \"virus traps\"." },
+               { name:"Plectonic Biotech", url:"https://plectonic.com", year:"", role:"Co-founder", what:"DNA nanoswitches that direct immune cells to tumours." }],
     img:{ file:"img/electron-microscope.jpg", alt:"A researcher looks into the viewing window of a large electron microscope.", caption:"Example photo: a researcher at an electron microscope, the tool used to see structures as small as folded DNA.", credit:"EMSL, Pacific Northwest National Laboratory", url:"https://www.flickr.com/photo.gne?id=18352352432", terms:"CC BY-NC-SA 2.0" },
     source:"https://www.bioengineering.tum.de/en/news/details/how-dna-origami-disrupts-medicine-and-becomes-the-new-cornerstone-of-nano-robotics", sourceName:"TUM" },
   { name:"Wolfgang A. Wall", field:"Engineering", chair:"Professor of Computational Mechanics",
@@ -242,7 +251,7 @@ const DATA = [
     img:{ file:"img/cryostat.jpg", alt:"Two researchers reach up to open a tall metal cryostat that hangs in a frame.", caption:"Example photo: two researchers open a cryostat, a device that cools experiments to near absolute zero.", credit:"Oak Ridge National Laboratory", url:"https://www.flickr.com/photo.gne?id=54491926509", terms:"CC BY 2.0" },
     source:"https://www.munich-startup.de/news/kiutra-erhalt-7-stelliges-investment", sourceName:"Munich Startup" },
   { name:"Matthias Althoff", field:"Engineering", chair:"Professor of Cyber-Physical Systems",
-    companies:[{ name:"Sitegeist", year:"2025", role:"Co-founder", what:"Autonomous robots that repair ageing infrastructure, starting with concrete repair." }],
+    companies:[{ name:"Sitegeist", url:"https://sitegeist-robotics.com", year:"2025", role:"Co-founder", what:"Autonomous robots that repair ageing infrastructure, starting with concrete repair." }],
     source:"https://mcml.ai/tags/althoff/", sourceName:"MCML" },
   { name:"Matthias Hebrok", field:"Biotech & Medicine", chair:"Chair of Applied Stem Cell and Organoid Systems",
     companies:[{ name:"Minutia", year:"2021", role:"Co-founder", what:"A cell therapy for type 1 diabetes: insulin-producing cells combined with tiny sensors that monitor them inside the body." }],
@@ -263,7 +272,7 @@ let active = "All", query = "";
 function card(d) {
   const cos = d.companies.map(c => `
     <div class="co">
-      <div class="co-name">${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}</div>
+      <div class="co-name">${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}${c.unicorn ? ' <span class="uni" title="Valued at over one billion dollars">Unicorn</span>' : ""}</div>
       <div class="co-meta">${esc(c.role)}${c.year ? " · founded " + esc(c.year) : ""}</div>
       <p class="co-what">${esc(c.what)}</p>
     </div>`).join("");
@@ -390,6 +399,10 @@ window.addEventListener("hashchange", () => show(location.hash === "#numbers" ? 
 init();
 numbers();
 show(location.hash === "#numbers" ? "numbers" : "list");
+</script>
+<button id="top" type="button" aria-label="Back to top">↑</button>
+<script>
+(() => { const b = document.getElementById("top"); const f = () => b.classList.toggle("show", window.scrollY > 600); window.addEventListener("scroll", f, { passive:true }); f(); b.addEventListener("click", () => window.scrollTo({ top:0, behavior:"smooth" })); })();
 </script>
 </body>
 </html>
