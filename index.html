@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUM professors who founded start-ups</title>
+<meta name="description" content="A sourced list of professors at the Technical University of Munich who founded or co-founded a company, with women highlighted.">
+<meta name="theme-color" content="#F6F1E7">
+<style>
+  :root { --cream:#F6F1E7; --tile:#EFE8D8; --navy:#1B2A4A; --slate:#5B6577; --line:#D5CDBB; --orange:#E8762B; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--cream); color:var(--navy);
+    font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color:var(--navy); text-underline-offset:3px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+
+  header { padding:36px 0 20px; border-bottom:1px solid var(--line); }
+  .kicker { font-size:12px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:var(--slate); }
+  h1 { margin:10px 0 12px; font-size:clamp(34px, 6.2vw, 60px); font-weight:300; letter-spacing:-1.2px; line-height:1.05; }
+  h1 b { font-weight:700; color:var(--orange); }
+  .lead { margin:0; max-width:680px; font-size:17px; }
+
+  .stats { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0; margin-top:24px; border-top:1px solid var(--line); }
+  .stat { padding:14px 14px 0 0; }
+  .stat + .stat { padding-left:14px; border-left:1px solid var(--line); }
+  .stat .num { font-size:clamp(30px, 6vw, 44px); font-weight:300; line-height:1; letter-spacing:-1px; }
+  .stat.hl .num { color:var(--orange); font-weight:700; }
+  .stat .lbl { margin-top:6px; font-size:13px; font-weight:600; color:var(--slate); }
+
+  .controls { position:sticky; top:0; z-index:5; background:var(--cream); padding:14px 0 12px; border-bottom:1px solid var(--line); }
+  .search { width:100%; height:48px; padding:0 16px; border:1.5px solid var(--navy); border-radius:24px; background:transparent;
+    font:inherit; color:var(--navy); }
+  .search::placeholder { color:var(--slate); }
+  .search:focus { outline:3px solid rgba(232,118,43,.45); outline-offset:1px; }
+  .chips { display:flex; gap:8px; margin-top:10px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:0 0 auto; min-height:44px; padding:0 16px; border-radius:22px; border:1.5px solid var(--navy); background:transparent;
+    font:inherit; font-size:14px; font-weight:600; color:var(--navy); cursor:pointer; white-space:nowrap; }
+  .chip[aria-pressed="true"] { background:var(--navy); color:var(--cream); }
+  .chip.women { border-color:var(--orange); }
+  .chip.women[aria-pressed="true"] { background:var(--orange); border-color:var(--orange); color:#fff; }
+  .count { margin:14px 0 0; font-size:13px; font-weight:600; color:var(--slate); }
+
+  h2 { margin:28px 0 12px; font-size:13px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; }
+  h2.w { color:var(--orange); }
+  .grid { display:grid; grid-template-columns:1fr; gap:14px; }
+  @media (min-width:720px) { .grid { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  @media (min-width:1040px) { .grid { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+
+  .card { display:flex; flex-direction:column; gap:10px; padding:18px; background:var(--tile); border:1px solid var(--line); border-radius:14px; min-width:0; }
+  .card.f { background:#fff; border:2px solid var(--orange); }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .field { font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--slate); }
+  .tag { flex:0 0 auto; padding:3px 10px; border-radius:12px; background:var(--orange); color:#fff; font-size:11px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; }
+  .name { margin:0; font-size:22px; font-weight:600; line-height:1.2; overflow-wrap:anywhere; }
+  .chair { margin:2px 0 0; font-size:14px; color:var(--slate); }
+  .co { padding-top:10px; border-top:1px solid var(--line); }
+  .co-name { font-size:17px; font-weight:700; }
+  .co-meta { font-size:13px; font-weight:600; color:var(--slate); }
+  .co-what { margin:4px 0 0; font-size:15px; }
+  .note { margin:0; font-size:13px; color:var(--slate); }
+  .src { margin-top:auto; padding-top:6px; font-size:13px; font-weight:600; }
+  .pic { margin:-18px -18px 0; }
+  .pic img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:12px 12px 0 0; background:var(--navy); }
+  .pic figcaption { padding:8px 18px 0; font-size:12px; line-height:1.4; color:var(--slate); }
+  .credits ul { margin:0; padding-left:18px; }
+  .credits li { margin:0 0 6px; }
+  .empty { padding:28px 0; color:var(--slate); }
+
+
+  .views { display:flex; gap:8px; margin-top:20px; }
+  .view { min-height:44px; padding:0 20px; border-radius:22px; border:1.5px solid var(--navy); background:transparent; font:inherit; font-size:15px; font-weight:700; color:var(--navy); cursor:pointer; }
+  .view[aria-pressed="true"] { background:var(--navy); color:var(--cream); }
+  .aud { margin:26px 0 10px; font-size:13px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:var(--slate); }
+  .figs { display:grid; grid-template-columns:1fr; gap:14px; }
+  @media (min-width:860px) { .figs { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  .fig { padding:18px; background:var(--tile); border:1px solid var(--line); border-radius:14px; min-width:0; }
+  .fig h3 { margin:0 0 12px; font-size:19px; font-weight:700; line-height:1.25; }
+  .big { font-size:clamp(40px, 9vw, 56px); font-weight:300; line-height:1; letter-spacing:-1.5px; }
+  .big b { font-weight:700; color:var(--orange); }
+  .bigl { margin:6px 0 0; font-size:15px; }
+  .bar { display:grid; grid-template-columns:minmax(0, 46%) 1fr; align-items:center; gap:10px; margin-top:8px; font-size:14px; }
+  .bar .lab { font-weight:600; overflow-wrap:anywhere; }
+  .bar .track { display:flex; align-items:center; gap:8px; min-width:0; }
+  .bar .fill { height:18px; border-radius:3px; background:var(--navy); min-width:3px; }
+  .bar.hl .fill { background:var(--orange); }
+  .bar .val { font-weight:700; white-space:nowrap; }
+  .cap { margin:14px 0 0; padding-top:10px; border-top:1px solid var(--line); font-size:12.5px; color:var(--slate); }
+  .cap a { color:var(--slate); }
+  .warn { margin:18px 0 0; padding:14px 16px; border-left:4px solid var(--navy); background:#fff; font-size:15px; }
+  .method { margin:36px 0 0; padding:20px; border:1px solid var(--line); border-radius:14px; }
+  .method h3 { margin:0 0 8px; font-size:17px; }
+  .method p { margin:0 0 8px; font-size:15px; }
+  .method p:last-child { margin-bottom:0; }
+  footer { margin-top:28px; padding:18px 0 32px; border-top:1px solid var(--line); font-size:13px; color:var(--slate); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Technical University of Munich · sourced list</div>
+    <h1>Professors who <b>founded</b> start-ups</h1>
+    <p class="lead">TUM professors who founded or co-founded a company, what each company does, and where the information comes from. Women are shown first.</p>
+    <div class="stats" id="stats"></div>
+    <div class="views" role="group" aria-label="View">
+      <button class="view" data-v="list" aria-pressed="true">The list</button>
+      <button class="view" data-v="numbers" aria-pressed="false">The numbers</button>
+    </div>
+  </header>
+
+  <div id="v-list">
+  <div class="controls">
+    <input class="search" id="q" type="search" placeholder="Search name, company or topic" aria-label="Search">
+    <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+
+  <main id="list"></main>
+  </div>
+
+  <section id="v-numbers" hidden></section>
+
+  <section class="method">
+    <h3>How this list was made</h3>
+    <p>Each person is listed only where a public source names them as founder, co-founder or scientific founder. Professors who only mentored a spin-off are left out.</p>
+    <p>The list is a starting point and is not complete. TUM has several hundred professors, and no official register of professor-founders exists. Founding years are given only where a source states them.</p>
+    <p>Checked on 27 November 2026.</p>
+  </section>
+  <section class="method credits">
+    <h3>Image credits</h3>
+    <p>All pictures were cropped and recoloured to match this page. Pictures under a CC BY-NC-SA licence may be reused under the same licence. Sixteen pictures are real photos and five are illustrations made with AI, each marked as such. Example photos show the kind of work a company does. They do not show the company itself, and the people in them have no connection to it.</p>
+    <ul id="credits"></ul>
+    <p>The appearance of U.S. Department of Defense visual information does not imply or constitute DoD endorsement.</p>
+  </section>
+  <section class="method" id="impressum">
+    <h2>Impressum</h2>
+    <p>Stefanie Strasser<br>c/o POSTFLEX PFX-872-679<br>Emsdettener Straße 10<br>48268 Greven<br>Germany</p>
+    <p>Contact: <a href="https://www.linkedin.com/in/strassermuc">LinkedIn</a></p>
+    <h2>Privacy</h2>
+    <p>This page sets no cookies and uses no tracking or analytics. It is hosted on GitHub Pages. GitHub, as the host, processes technical data such as your IP address when you open the page. Links lead to other websites, which have their own privacy rules.</p>
+  </section>
+  <footer>Independent overview. Not an official TUM page. <a href="#impressum">Impressum and privacy</a></footer>
+</div>
+
+<script>
+const DATA = [
+  { name:"Jennifer Rupp", woman:true, field:"Energy & Materials", chair:"Professor of Electrochemical Materials",
+    companies:[{ name:"Qkera", year:"2023", role:"Co-founder", what:"Ceramic electrolyte components for solid-state batteries, aimed at electric cars, phones and laptops." }],
+    img:{ file:"img/battery-cell.jpg", alt:"A researcher in a lab coat and gloves holds up a flat battery cell.", caption:"Example photo: a research battery cell.", credit:"Andrea Starr, courtesy of Pacific Northwest National Laboratory", url:"https://www.bnl.gov/newsroom/news.php?a=118736", terms:"used with credit" },
+    source:"https://www.tum.de/en/news-and-events/all-news/press-releases/details/new-technology-for-solid-state-batteries", sourceName:"TUM" },
+  { name:"Ulrike Protzer", woman:true, field:"Biotech & Medicine", chair:"Director, Institute of Virology (TUM and Helmholtz Munich)",
+    companies:[{ name:"SCG Cell Therapy", year:"", role:"Scientific founder", what:"T-cell therapies, antibodies and therapeutic vaccines against hepatitis B, Helicobacter pylori and HPV infections and the cancers they cause." }],
+    img:{ file:"img/cell-microscope.jpg", alt:"A researcher in a lab coat looks through a microscope at a flask of living cells.", caption:"Example photo: a researcher checks living cells under a microscope.", credit:"U.S. Food and Drug Administration", url:"https://www.flickr.com/photo.gne?id=9806964753", terms:"U.S. government work" },
+    source:"https://www.izb-online.de/en/?p=18657", sourceName:"IZB" },
+  { name:"Gabriele Multhoff", woman:true, field:"Biotech & Medicine", chair:"Professor of Experimental Radiation Oncology and Radiobiology",
+    companies:[{ name:"multimmune", year:"1999", role:"Founder", what:"Immunotherapies for cancer and infectious disease, built on her research into heat shock proteins and natural killer cells." }],
+    img:{ file:"img/cell-flasks.jpg", alt:"A researcher in a lab coat and gloves places flasks of living cells into an incubator.", caption:"Example photo: a researcher stores flasks of living cells.", credit:"U.S. Food and Drug Administration", url:"https://www.flickr.com/photo.gne?id=13978787521", terms:"U.S. government work" },
+    source:"https://www.professoren.tum.de/en/multhoff-gabriele", sourceName:"TUM" },
+  { name:"Anne Tryba", woman:true, field:"Management", chair:"Professor of Entrepreneurial Education",
+    companies:[{ name:"Sustainable children's fashion start-up", year:"", role:"Co-founder", what:"A consumer start-up for sustainable children's clothing. The source does not name the company." }],
+    note:"Founded before her academic career; she left to do a PhD.",
+    img:{ file:"img/sewing.jpg", alt:"A woman sews a small cotton baby suit at a sewing machine; children's clothes hang on a rail behind her.", caption:"A baby suit is sewn from natural fabric in a small studio.", ai:true },
+    source:"https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/entrepreneurship-ist-mehr-als-start-ups", sourceName:"TUM" },
+
+  { name:"Matthias Nießner", field:"Software & AI", chair:"Professor of Visual Computing and AI",
+    companies:[{ name:"Synthesia", year:"2017", role:"Co-founder", what:"AI software that produces video content without a film crew. Valued at over one billion dollars." },
+               { name:"SpAItial AI", year:"", role:"Co-founder", what:"His second company." }],
+    img:{ file:"img/avatar-studio.jpg", alt:"A presenter stands in a small video studio; a monitor in front shows a digital double of her.", caption:"A presenter and her digital double on screen.", ai:true },
+    source:"https://www.tum.de/en/news-and-events/all-news/press-releases/details/tum-ausgruendung-wird-zum-unicorn", sourceName:"TUM" },
+  { name:"Daniel Cremers", field:"Software & AI", chair:"Chair of Computer Vision and Artificial Intelligence",
+    companies:[{ name:"Artisense", year:"2018", role:"Founder", what:"Visual navigation for autonomous machines." },
+               { name:"SE3 Labs", year:"", role:"Co-founder", what:"Spatial AI that builds live 3D models from images and video, so drones and robots can navigate without GPS." }],
+    img:{ file:"img/self-driving-car.jpg", alt:"A research car with cameras and laser sensors on its roof drives without anyone steering.", caption:"Example photo: a self-driving research car with its sensors on the roof.", credit:"Steve Jurvetson on Flickr", url:"https://www.flickr.com/photo.gne?id=4044601053", terms:"CC BY 2.0" },
+    source:"https://www.tum.de/en/news-and-events/all-news/press-releases/details/how-autonomous-systems-learn-to-understand-their-environment", sourceName:"TUM" },
+  { name:"Stephan Günnemann", field:"Software & AI", chair:"Professor of Data Analytics and Machine Learning",
+    companies:[{ name:"Pruna AI", year:"", role:"Co-founder", what:"Compresses and optimises AI models so they run faster, cheaper and with less energy." }],
+    img:{ file:"img/servers.jpg", alt:"Long rows of tall server cabinets in a computing centre, seen from above.", caption:"Example photo: rows of servers of the kind that run AI models.", credit:"AlbaLamas_ on Flickr", url:"https://www.flickr.com/photo.gne?id=51848931705", terms:"CC0, no rights reserved" },
+    source:"https://www.tum.de/en/news-and-events/all-news/press-releases/details/how-a-startup-is-making-ai-faster-and-more-sustainable", sourceName:"TUM" },
+  { name:"Björn Schuller", field:"Software & AI", chair:"Chair of Health Informatics",
+    companies:[{ name:"audEERING", year:"2012", role:"Co-founder", what:"Audio AI that analyses voice and sound, for example to recognise emotion and health signals." }],
+    note:"audEERING has since joined the robotics company Agile Robots.",
+    img:{ file:"img/voice.jpg", alt:"A woman speaks into a studio microphone; a laptop beside her shows a sound wave.", caption:"A voice is recorded and shown as a sound wave.", ai:true },
+    source:"https://www.professoren.tum.de/en/schuller-bjoern", sourceName:"TUM" },
+  { name:"Robert Wille", field:"Quantum", chair:"Chair for Design Automation",
+    companies:[{ name:"Munich Quantum Software Company", year:"", role:"Co-founder", what:"Turns the group's quantum computing software tools into production-ready products." }],
+    img:{ file:"img/quantum-computer.jpg", alt:"The gold-coloured, chandelier-like inside of a quantum computer on display, seen from below.", caption:"Example photo: the inside of a quantum computer.", credit:"epredator on Flickr", url:"https://www.flickr.com/photo.gne?id=40239193864", terms:"CC BY 2.0" },
+    source:"https://www.cda.cit.tum.de/research/quantum/2025_mqsf_summary/", sourceName:"TUM" },
+  { name:"Bernhard Küster", field:"Biotech & Medicine", chair:"Chair of Proteomics and Bioanalytics",
+    companies:[{ name:"MSAID", year:"2019", role:"Co-founder", what:"Deep-learning software that identifies proteins in mass spectrometry data from tissue and plasma." }],
+    img:{ file:"img/orbitrap.jpg", alt:"A box-shaped Orbitrap mass spectrometer on a bench in a laboratory.", caption:"Example photo: an Orbitrap mass spectrometer, the kind of instrument whose data MSAID's software analyses.", credit:"Beige Alert on Flickr", url:"https://www.flickr.com/photo.gne?id=49312803453", terms:"CC BY 2.0" },
+    source:"https://www.research-in-bavaria.de/research-news/details/article/tum-spin-off-using-artificial-intelligence-to-track-proteins/", sourceName:"Research in Bavaria" },
+  { name:"Mathias Wilhelm", field:"Biotech & Medicine", chair:"Professor of Computational Mass Spectrometry",
+    companies:[{ name:"MSAID", year:"2019", role:"Co-founder", what:"Deep-learning software that identifies proteins in mass spectrometry data from tissue and plasma." }],
+    img:{ file:"img/orbitrap-inside.jpg", alt:"The opened top of an Orbitrap mass spectrometer, showing metal housings, pumps, cables and electronics.", caption:"Example photo: inside an Orbitrap mass spectrometer.", credit:"Beige Alert on Flickr", url:"https://www.flickr.com/photo.gne?id=39748667024", terms:"CC BY 2.0" },
+    source:"https://www.research-in-bavaria.de/research-news/details/article/tum-spin-off-using-artificial-intelligence-to-track-proteins/", sourceName:"Research in Bavaria" },
+  { name:"Vasilis Ntziachristos", field:"Biotech & Medicine", chair:"Chair of Biological Imaging",
+    companies:[{ name:"iThera Medical", year:"2010", role:"Founder", what:"Optoacoustic imaging systems that show tissue with light and sound." },
+               { name:"SurgVision", year:"2012", role:"Founding member", what:"Fluorescence imaging that guides surgeons during operations. Now part of Bracco." }],
+    img:{ file:"img/light-sound-probe.jpg", alt:"A doctor holds a handheld imaging probe on a patient's forearm; a monitor beside them shows the inside of the arm.", caption:"A doctor scans a patient's forearm with a handheld probe and sees the blood vessels on screen.", ai:true },
+    source:"https://helmholtz-munich.de/en/ibmi/pi/vasilis-ntziachristos", sourceName:"Helmholtz Munich" },
+  { name:"Arne Skerra", field:"Biotech & Medicine", chair:"Chair of Biological Chemistry",
+    companies:[{ name:"Pieris Pharmaceuticals", year:"", role:"Founder", what:"Anticalin proteins, a designed alternative to therapeutic antibodies." },
+               { name:"XL-protein", year:"", role:"Co-founder", what:"PASylation, a technology that keeps biological drugs active in the body for longer." }],
+    img:{ file:"img/bioreactor.jpg", alt:"A scientist in a lab coat holds a small vial up to the light next to a glass bioreactor with tubes and a stirrer.", caption:"A scientist checks a sample next to a bioreactor, the vessel in which protein medicines are produced.", ai:true },
+    source:"https://www.professoren.tum.de/en/skerra-arne", sourceName:"TUM" },
+  { name:"Dirk Busch", field:"Biotech & Medicine", chair:"Director, Institute for Medical Microbiology, Immunology and Hygiene",
+    companies:[{ name:"STAGE Cell Therapeutics", year:"", role:"Co-founder", what:"Technology to select defined T cells for cell therapies. Merged with Juno Therapeutics." },
+               { name:"T Cell Factory", year:"", role:"Co-founder", what:"T-cell receptor therapies. Now part of Kite." }],
+    img:{ file:"img/cell-screen.jpg", alt:"A researcher at a microscope looks at glowing living cells on a screen.", caption:"Example photo: a researcher examines living cells at a microscope.", credit:"U.S. Food and Drug Administration", url:"https://www.flickr.com/photo.gne?id=13981986005", terms:"U.S. government work" },
+    source:"https://www.professoren.tum.de/en/busch-dirk", sourceName:"TUM" },
+  { name:"Markus Gerhard", field:"Biotech & Medicine", chair:"Professor of Medical Microbiology and Immunology",
+    companies:[{ name:"ImevaX", year:"2014", role:"Founder", what:"A vaccine against Helicobacter pylori, the stomach bacterium behind ulcers and gastric cancer." },
+               { name:"Fusix Biotech", year:"", role:"Co-founder", what:"Virus-based cancer therapies. Led by founder PD Dr. Jennifer Altomonte." }],
+    img:{ file:"img/vaccination.jpg", alt:"A volunteer receives an injection in the upper arm from a nurse while a researcher looks on.", caption:"Example photo: a volunteer receives an experimental vaccine in a clinical trial.", credit:"National Institutes of Health", url:"https://www.flickr.com/photo.gne?id=46628342315", terms:"public domain" },
+    source:"https://www.tum.de/en/about-tum/news/press-releases/details/31847/", sourceName:"TUM" },
+  { name:"Stephan Sieber", field:"Biotech & Medicine", chair:"Chair of Organic Chemistry II",
+    companies:[{ name:"smartbax", year:"2021", role:"Co-founder", what:"A new kind of antibiotic against multi-resistant bacteria such as MRSA." },
+               { name:"AVIRU", year:"", role:"Founder", what:"An earlier company based on his research into drugs against resistant bacteria." }],
+    img:{ file:"img/orbitrap-front.jpg", alt:"Front of an Orbitrap mass spectrometer with its ion source, where the sample enters the instrument, lit from inside.", caption:"Example photo: an Orbitrap mass spectrometer. Instruments like this show which proteins in bacteria a new active substance acts on.", credit:"Stefanie Strasser", terms:"own photo, lettering removed" },
+    source:"https://idw-online.de/en/news823157", sourceName:"idw" },
+  { name:"Hendrik Dietz", field:"Biotech & Medicine", chair:"Professor of Biomolecular Nanotechnology",
+    companies:[{ name:"tilibit nanosystems", year:"2012", role:"Founder", what:"DNA origami: nanometre-sized structures built from DNA, made to order for research and industry." },
+               { name:"Capsitec", year:"", role:"Founder", what:"DNA-based \"virus traps\" as a programmable antiviral platform." },
+               { name:"Plectonic Biotech", year:"", role:"Co-founder", what:"DNA nanoswitches that direct immune cells to tumours." }],
+    img:{ file:"img/electron-microscope.jpg", alt:"A researcher looks into the viewing window of a large electron microscope.", caption:"Example photo: a researcher at an electron microscope, the tool used to see structures as small as folded DNA.", credit:"EMSL, Pacific Northwest National Laboratory", url:"https://www.flickr.com/photo.gne?id=18352352432", terms:"CC BY-NC-SA 2.0" },
+    source:"https://www.bioengineering.tum.de/en/news/details/how-dna-origami-disrupts-medicine-and-becomes-the-new-cornerstone-of-nano-robotics", sourceName:"TUM" },
+  { name:"Wolfgang A. Wall", field:"Engineering", chair:"Professor of Computational Mechanics",
+    companies:[{ name:"Ebenbuild", year:"2019", role:"Co-founder", what:"Digital twins of a patient's lungs, built from CT scans, to improve ventilation in intensive care." }],
+    img:{ file:"img/lung-twin.jpg", alt:"Computer model of two human lungs with the branching airways visible inside.", caption:"Ebenbuild's digital twin of a lung, with inhaled particles.", credit:"© Ebenbuild 2026", url:"https://www.eurekalert.org/multimedia/1125581", terms:"press image, no usage restrictions stated" },
+    source:"https://bio-m.org/en/news/news-detail/ebenbuild-erhaelt-25-mio-euro-fuer-weitere-entwicklung-seines-digitalen-lungenzwillings.html", sourceName:"BioM" },
+  { name:"Hans-Jürgen Wester", field:"Biotech & Medicine", chair:"Chair of Pharmaceutical Radiochemistry",
+    companies:[{ name:"Scintomics", year:"", role:"Founder", what:"Radiopharmaceutical technology for diagnosing and treating tumours, including automated production systems for clinics." }],
+    img:{ file:"img/pet-scan.jpg", alt:"A technologist prepares a patient who is lying on the table of a PET scanner.", caption:"Example photo: a patient is prepared for a PET scan.", credit:"U.S. Navy, Luke Cunningham", url:"https://flickr.com/photos/navymedicine/50480278983/", terms:"public domain" },
+    source:"https://www.tum.de/en/news-and-events/all-news/press-releases/details/35538", sourceName:"TUM" },
+  { name:"Dominik Bucher", field:"Quantum", chair:"Professor of Quantum Sensing",
+    companies:[{ name:"QuantumDiamonds", year:"2022", role:"Co-founder", what:"Sensors built from tiny defects in diamond. They are meant to find faults inside computer chips that today's inspection tools cannot see." }],
+    source:"https://www.ch.nat.tum.de/qsens/ueber-uns/dominik-bucher", sourceName:"TUM" },
+  { name:"Christian Pfleiderer", field:"Quantum", chair:"Chair of Experimental Physics on the Topology of Correlated Systems",
+    companies:[{ name:"kiutra", year:"2018", role:"Co-founder", what:"Magnetic cooling systems that reach temperatures close to absolute zero, as quantum computers need them, without scarce liquefied gases." }],
+    img:{ file:"img/cryostat.jpg", alt:"Two researchers reach up to open a tall metal cryostat that hangs in a frame.", caption:"Example photo: two researchers open a cryostat, a device that cools experiments to near absolute zero.", credit:"Oak Ridge National Laboratory", url:"https://www.flickr.com/photo.gne?id=54491926509", terms:"CC BY 2.0" },
+    source:"https://www.munich-startup.de/news/kiutra-erhalt-7-stelliges-investment", sourceName:"Munich Startup" },
+  { name:"Matthias Althoff", field:"Engineering", chair:"Professor of Cyber-Physical Systems",
+    companies:[{ name:"Sitegeist", year:"2025", role:"Co-founder", what:"Autonomous robots that repair ageing infrastructure, starting with concrete repair." }],
+    source:"https://mcml.ai/tags/althoff/", sourceName:"MCML" },
+  { name:"Matthias Hebrok", field:"Biotech & Medicine", chair:"Chair of Applied Stem Cell and Organoid Systems",
+    companies:[{ name:"Minutia", year:"2021", role:"Co-founder", what:"A cell therapy for type 1 diabetes: insulin-producing cells combined with tiny sensors that monitor them inside the body." }],
+    note:"Founded in the United States, before he joined TUM in 2022.",
+    img:{ file:"img/stem-cells.jpg", alt:"A researcher in a lab coat and gloves pipettes stem cell samples inside a safety cabinet.", caption:"Example photo: a researcher works with stem cell samples.", credit:"U.S. Food and Drug Administration", url:"https://www.flickr.com/photo.gne?id=13978787731", terms:"U.S. government work" },
+    source:"https://bakarlabs.berkeley.edu/minutia-is-using-nanosensors-and-machine-learning-to-bring-cell-based-cures-for-type-1-diabetes-to-market", sourceName:"Bakar Labs" },
+  { name:"Erwin Biebl", field:"Engineering", chair:"Professor of Ultrahigh-frequency Technology (emeritus since 2025)",
+    companies:[{ name:"perisens", year:"2009", role:"Co-founder", what:"Measuring and test equipment for the radar sensors in cars and for the covers that sit in front of them." }],
+    note:"perisens was acquired by BYK-Gardner, part of the ALTANA group, in 2026.",
+    source:"https://www.emeriti-of-excellence.tum.de/en/eoe/tum-emeriti-of-excellence-eoe-portraits/portraits-a-z/erwin-biebl-eng/", sourceName:"TUM" }
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const fields = [...new Set(DATA.map(d => d.field))].sort();
+let active = "All", query = "";
+
+function card(d) {
+  const cos = d.companies.map(c => `
+    <div class="co">
+      <div class="co-name">${esc(c.name)}</div>
+      <div class="co-meta">${esc(c.role)}${c.year ? " · founded " + esc(c.year) : ""}</div>
+      <p class="co-what">${esc(c.what)}</p>
+    </div>`).join("");
+  const pic = d.img ? `<figure class="pic"><img src="${esc(d.img.file)}" alt="${esc(d.img.alt)}" loading="lazy" width="1200" height="675"><figcaption>${d.img.ai ? `Illustration made with AI, not a photo: ${esc(d.img.caption.charAt(0).toLowerCase() + d.img.caption.slice(1))}` : `${esc(d.img.caption)} ${d.img.url ? `<a href="${esc(d.img.url)}" target="_blank" rel="noopener">Photo: ${esc(d.img.credit)}</a>` : `Photo: ${esc(d.img.credit)}`}, colour adjusted.`}</figcaption></figure>` : "";
+  return `<article class="card${d.woman ? " f" : ""}">
+    ${pic}
+    <div class="top"><span class="field">${esc(d.field)}</span>${d.woman ? '<span class="tag">Woman founder</span>' : ""}</div>
+    <div><h3 class="name">${esc(d.name)}</h3><p class="chair">${esc(d.chair)}</p></div>
+    ${cos}
+    ${d.note ? `<p class="note">${esc(d.note)}</p>` : ""}
+    <div class="src"><a href="${esc(d.source)}" target="_blank" rel="noopener">Source: ${esc(d.sourceName)}</a></div>
+  </article>`;
+}
+
+document.getElementById("credits").innerHTML = DATA.filter(d => d.img).map(d =>
+  d.img.ai ? `<li>${esc(d.name)}: illustration made with an AI image generator. It does not show real people or a real place.</li>`
+           : `<li>${esc(d.name)}: ${d.img.url ? `<a href="${esc(d.img.url)}" target="_blank" rel="noopener">${esc(d.img.credit)}</a>` : esc(d.img.credit)} (${esc(d.img.terms)}).</li>`).join("");
+
+function render() {
+  const q = query.trim().toLowerCase();
+  const rows = DATA.filter(d => {
+    if (active === "Women" && !d.woman) return false;
+    if (active !== "All" && active !== "Women" && d.field !== active) return false;
+    if (!q) return true;
+    return [d.name, d.chair, d.field, ...d.companies.flatMap(c => [c.name, c.what])].join(" ").toLowerCase().includes(q);
+  });
+  const women = rows.filter(d => d.woman), men = rows.filter(d => !d.woman);
+  let html = "";
+  if (women.length) html += `<h2 class="w">Women founders</h2><div class="grid">${women.map(card).join("")}</div>`;
+  if (men.length) html += `<h2>${women.length || active === "All" ? "More professor-founders" : "Professor-founders"}</h2><div class="grid">${men.map(card).join("")}</div>`;
+  if (!rows.length) html = '<p class="empty">No match. Try a shorter search or another filter.</p>';
+  document.getElementById("list").innerHTML = html;
+  document.getElementById("count").textContent = `${rows.length} of ${DATA.length} professors shown`;
+}
+
+function init() {
+  const nWomen = DATA.filter(d => d.woman).length;
+  const nCos = new Set(DATA.flatMap(d => d.companies.map(c => c.name))).size;
+  document.getElementById("stats").innerHTML =
+    `<div class="stat"><div class="num">${DATA.length}</div><div class="lbl">professors</div></div>
+     <div class="stat hl"><div class="num">${nWomen}</div><div class="lbl">women</div></div>
+     <div class="stat"><div class="num">${nCos}</div><div class="lbl">companies</div></div>`;
+  const chips = document.getElementById("chips");
+  chips.innerHTML = ["All", "Women", ...fields].map(f =>
+    `<button class="chip${f === "Women" ? " women" : ""}" aria-pressed="${f === active}" data-f="${esc(f)}">${esc(f)}</button>`).join("");
+  chips.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    active = b.dataset.f;
+    chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.f === active));
+    render();
+  });
+  document.getElementById("q").addEventListener("input", e => { query = e.target.value; render(); });
+  render();
+}
+
+const SRC = {
+  tum25: ["TUM, June 2026", "https://www.tum.de/en/news-and-events/all-news/press-releases/details/presidential-award-for-space-start-up"],
+  tumfacts: ["TUM in Zahlen", "https://www.tum.de/ueber-die-tum/daten-und-fakten/tum-in-zahlen"],
+  tumwomen: ["TUM, March 2026", "https://www.tum.de/aktuelles/veranstaltungen/details/auf-ins-archiv-is-this-a-mans-world"],
+  ffm: ["Female Founders Monitor 2025", "https://www.bertelsmann-stiftung.de/en/our-projects/strengthening-entrepreneurship/project-news/female-founders-monitor-2025"]
+};
+const link = k => `<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`;
+const bars = (rows, max, unit) => rows.map(r => `<div class="bar${r.hl ? " hl" : ""}"><span class="lab">${esc(r.label)}</span>
+  <span class="track"><span class="fill" style="width:${Math.max(2, r.value / max * 100)}%"></span><span class="val">${r.value}${unit || ""}${r.note ? " " + esc(r.note) : ""}</span></span></div>`).join("");
+
+function numbers() {
+  const n = DATA.length, women = DATA.filter(d => d.woman).length;
+  const serial = DATA.filter(d => d.companies.length > 1).length;
+  const byField = fields.map(f => ({ label: f, value: DATA.filter(d => d.field === f).length })).sort((a, b) => b.value - a.value);
+  byField[0].hl = true;
+  const cos = [...new Map(DATA.flatMap(d => d.companies).map(c => [c.name, c])).values()];
+  const dated = cos.filter(c => c.year);
+  const per = [["before 2010", y => y < 2010], ["2010 to 2014", y => y >= 2010 && y <= 2014], ["2015 to 2019", y => y >= 2015 && y <= 2019], ["2020 and later", y => y >= 2020]]
+    .map(([label, test]) => ({ label, value: dated.filter(c => test(+c.year)).length }));
+  const share = Math.round(women / n * 100);
+  const cmp = [{ label: "Women among TUM professors", value: 24 }, { label: "Women on this list", value: share, hl: true, note: `(${women} of ${n})` }, { label: "Women among German start-up founders", value: 19 }];
+  document.getElementById("v-numbers").innerHTML = `
+    <p class="warn"><b>Read these as counts, not as rates.</b> The list holds ${n} professors with a public source and is not complete, so the true numbers are higher.</p>
+
+    <h2 class="aud">For universities</h2>
+    <div class="figs">
+      <div class="fig"><h3>Founding is still rare among professors</h3>
+        <div class="big">${n} <span style="font-size:.45em;letter-spacing:0">of about 700</span></div>
+        <p class="bigl">TUM professors are documented here as founders. That is a floor, not a full count.</p>
+        <p class="cap">n = ${n} professors on this list. Professors at TUM: ${link("tumfacts")}.</p></div>
+      <div class="fig"><h3>Women are as rare among professor-founders as among professors</h3>
+        ${bars(cmp, 30, " %")}
+        <p class="cap">List: n = ${n}, so one person shifts the share by 5 points. TUM professors: ${link("tumwomen")}. Germany: ${link("ffm")}.</p></div>
+    </div>
+
+    <h2 class="aud">For founders</h2>
+    <div class="figs">
+      <div class="fig"><h3>Many professors do not stop at one company</h3>
+        <div class="big"><b>${serial}</b> <span style="font-size:.45em;letter-spacing:0">of ${n}</span></div>
+        <p class="bigl">founded or co-founded two or more companies.</p>
+        <p class="cap">n = ${n} professors on this list. Source: this list.</p></div>
+      <div class="fig"><h3>The university around them is founding at record pace</h3>
+        ${bars([{ label: "Start-ups founded at TUM in 2025", value: 115, hl: true }, { label: "EXIST start-up grants approved in 2025", value: 32 }], 115)}
+        <p class="bigl">Both are TUM-wide figures for all founders, not only professors. TUM calls the 115 a record and the 32 the highest number nationwide.</p>
+        <p class="cap">Source: ${link("tum25")}.</p></div>
+    </div>
+
+    <h2 class="aud">For investors</h2>
+    <div class="figs">
+      <div class="fig"><h3>Biotech and medicine lead by a wide margin</h3>
+        ${bars(byField, byField[0].value)}
+        <p class="cap">Professors per field, n = ${n}. Source: this list.</p></div>
+      <div class="fig"><h3>Most of these companies were founded after 2010</h3>
+        ${bars(per, Math.max(...per.map(x => x.value)))}
+        <p class="cap">Companies with a sourced founding year: n = ${dated.length} of ${cos.length}. Source: this list.</p></div>
+      <div class="fig"><h3>Five of ${cos.length} companies have reached a visible outcome</h3>
+        ${bars([{ label: "Acquired or merged", value: 3, hl: true }, { label: "Valued above one billion dollars", value: 1 }, { label: "Listed on Nasdaq", value: 1 }], 3)}
+        <p class="bigl">Acquired or merged: STAGE Cell Therapeutics, T Cell Factory, SurgVision. Billion-dollar valuation: Synthesia. Listed: Pieris Pharmaceuticals.</p>
+        <p class="cap">n = ${cos.length} companies. Only outcomes stated in the sources on each card are counted; funding rounds are not tracked.</p></div>
+    </div>`;
+}
+function show(v) {
+  document.getElementById("v-list").hidden = v !== "list";
+  document.getElementById("v-numbers").hidden = v !== "numbers";
+  document.querySelectorAll(".view").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+}
+document.querySelector(".views").addEventListener("click", e => { const b = e.target.closest(".view"); if (b) { location.hash = b.dataset.v === "numbers" ? "numbers" : "list"; show(b.dataset.v); } });
+window.addEventListener("hashchange", () => show(location.hash === "#numbers" ? "numbers" : "list"));
+init();
+numbers();
+show(location.hash === "#numbers" ? "numbers" : "list");
+</script>
+</body>
+</html>
